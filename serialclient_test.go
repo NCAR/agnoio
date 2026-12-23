@@ -68,7 +68,8 @@ func (tp *tstport) Close() error {
 	return nil
 }
 func (tp *tstport) SetReadTimeout(time.Duration) error { return nil }
-func (tp *tstport) Break(time.Duration) error { return nil }
+func (tp *tstport) Break(time.Duration) error          { return nil }
+func (tp *tstport) Drain() error                       { return nil }
 
 var _ = serial.Port(&tstport{})
 
@@ -78,6 +79,7 @@ var (
 
 func TestMain(m *testing.M) {
 	flag.Parse()
+	m.Run()
 }
 
 func TestNewSerialClient(t *testing.T) {
